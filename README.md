@@ -1,43 +1,70 @@
-# Plant Disease Detector
+# 🌿 Plant Disease Detector
 
-## Overview
-Plant Disease Detector is a Python-based project designed to identify plant diseases using image-based analysis and machine learning techniques.
+### 🌱 An AI-powered approach to identifying plant diseases using Python and Machine Learning.
 
-## Features
-- Plant disease detection from images.
-- Python-based implementation.
-- Image processing and disease classification.
+## 📌 About the Project
 
-## Technologies Used
-- Python
-- Machine Learning
-- Image Processing
+Plant Disease Detector is a machine learning-based project designed to identify plant diseases through images of plant leaves. It aims to help recognize potential plant diseases and support smarter agricultural practices.
 
-## Project Structure
+## ✨ Features
+
+- 🌿 **Plant Identification:** Analyzes plant leaf images.
+- 🔍 **Disease Detection:** Identifies potential plant diseases.
+- 🤖 **Machine Learning:** Uses ML techniques for image-based classification.
+- 💻 **Python Implementation:** Developed using Python.
+
+## 🛠️ Technologies Used
+
+- 🐍 Python
+- 🤖 Machine Learning
+- 🖼️ Image Processing
+
+## 📂 Project Structure
+
 ```text
 Plant-Disease-Detector/
+│
 ├── plant_disease_detector.py
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-## How to Run
+## ⚙️ Installation & Setup
 
-1. Clone this repository:
+**1. Clone the repository**
+
 ```bash
 git clone https://github.com/amugole/Plant-Disease-Detector.git
 ```
 
-2. Install the required dependencies:
+**2. Navigate to the project folder**
+
+```bash
+cd Plant-Disease-Detector
+```
+
+**3. Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Run the Python file:
+**4. Run the project**
+
 ```bash
 python plant_disease_detector.py
 ```
 
-## Author
-Amruta Gole
+## 🎯 Project Objective
 
-GitHub: https://github.com/amugole
+To explore how machine learning and image processing can be applied to agriculture for early identification of plant diseases.
+
+## 👩‍💻 Author
+
+**Amruta Gole**
+
+- 🌐 GitHub: [@amugole](https://github.com/amugole)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
