@@ -1,19 +1,36 @@
+import os
+from pathlib import Path
+
+import numpy as np
 import streamlit as st
 import tensorflow as tf
-import numpy as np
 from tensorflow.keras.models import load_model
 
 
-#Tensor flow model Prediction
-def model_prediction(test_image):
-    loaded_model = load_model(r"C:\Users\ishit\OneDrive\Desktop\Project\Plant_disease_detector_copy/trainn_model.keras")
-    image = tf.keras.preprocessing.image.load_img(test_image,target_size=(128,128))
-    input_arr = tf.keras.preprocessing.image.img_to_array(image)
-    input_arr = np.array([input_arr]) #convert single image into batch
-    prediction = loaded_model.predict(input_arr)
-    result_index = np.argmax(prediction)
-    return result_index
+MODEL_PATH = Path(os.getenv("PLANT_MODEL_PATH", Path(__file__).with_name("trainn_model.keras")))
 
+
+@st.cache_resource
+def get_model():
+    """Load the trained model once, using a configurable path."""
+    if not MODEL_PATH.is_file():
+        raise FileNotFoundError(
+            f"Model file not found: {MODEL_PATH}. "
+            "Place trainn_model.keras beside main.py or set PLANT_MODEL_PATH."
+        )
+    return load_model(MODEL_PATH)
+
+
+def model_prediction(test_image):
+    if test_image is None:
+        raise ValueError("Please upload a leaf image before predicting.")
+
+    loaded_model = get_model()
+    image = tf.keras.preprocessing.image.load_img(test_image, target_size=(128, 128))
+    input_arr = tf.keras.preprocessing.image.img_to_array(image)
+    input_arr = np.expand_dims(input_arr, axis=0)
+    prediction = loaded_model.predict(input_arr, verbose=0)
+    return int(np.argmax(prediction, axis=1)[0])
 
 
 
