@@ -1,70 +1,85 @@
-# 🌿 Plant Disease Detector
+# Plant Disease Detector
 
-### 🌱 An AI-powered approach to identifying plant diseases using Python and Machine Learning.
+A Streamlit application that classifies uploaded potato and tomato leaf images using a TensorFlow/Keras image-classification model.
 
-## 📌 About the Project
+## Features
 
-Plant Disease Detector is a machine learning-based project designed to identify plant diseases through images of plant leaves. It aims to help recognize potential plant diseases and support smarter agricultural practices.
+- Upload a leaf image for classification.
+- Resize input images to the model's expected 128 × 128 dimensions.
+- Display one of the ten configured potato/tomato leaf classes.
+- Browse the project's informational and disease-prevention pages.
 
-## ✨ Features
+## Tech stack
 
-- 🌿 **Plant Identification:** Analyzes plant leaf images.
-- 🔍 **Disease Detection:** Identifies potential plant diseases.
-- 🤖 **Machine Learning:** Uses ML techniques for image-based classification.
-- 💻 **Python Implementation:** Developed using Python.
+- Python
+- Streamlit
+- TensorFlow / Keras
+- NumPy
 
-## 🛠️ Technologies Used
+## Repository contents
 
-- 🐍 Python
-- 🤖 Machine Learning
-- 🖼️ Image Processing
+- `main.py` — Streamlit application and model inference.
+- `Train_plant.ipynb` — training notebook.
+- `Test_model.ipynb` — model testing notebook.
+- `Untitled.ipynb` — notebook retained from the original project; its purpose should be clarified or it should be removed.
+- `home_bg.jpg` — home-page image.
+- `test_4.jpeg` — sample image file.
 
-## 📂 Project Structure
+## Model file required
 
-```text
-Plant-Disease-Detector/
-│
-├── plant_disease_detector.py
-├── README.md
-└── requirements.txt
-```
+The application expects a trained Keras model named `trainn_model.keras` in the same directory as `main.py`.
 
-## ⚙️ Installation & Setup
+**The model file is not currently present in this repository.** Add the trained model file if its size and licensing permit, or provide a reliable download location and update the setup instructions. The application will show a clear error if the file is missing.
 
-**1. Clone the repository**
+You can override the model location with the `PLANT_MODEL_PATH` environment variable.
 
-```bash
-git clone https://github.com/amugole/Plant-Disease-Detector.git
-```
+## Run locally
 
-**2. Navigate to the project folder**
+1. Clone the repository:
 
-```bash
-cd Plant-Disease-Detector
-```
+   ```bash
+   git clone https://github.com/amugole/Plant-Disease-Detector-.git
+   cd Plant-Disease-Detector-
+   ```
 
-**3. Install dependencies**
+2. Create and activate a virtual environment (recommended):
 
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   python -m venv .venv
+   ```
 
-**4. Run the project**
+   Windows:
 
-```bash
-python plant_disease_detector.py
-```
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
 
-## 🎯 Project Objective
+   macOS / Linux:
 
-To explore how machine learning and image processing can be applied to agriculture for early identification of plant diseases.
+   ```bash
+   source .venv/bin/activate
+   ```
 
-## 👩‍💻 Author
+3. Install dependencies:
 
-**Amruta Gole**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-- 🌐 GitHub: [@amugole](https://github.com/amugole)
+4. Place `trainn_model.keras` beside `main.py`, or set `PLANT_MODEL_PATH` to its location.
 
----
+5. Start the application:
 
-⭐ If you find this project interesting, consider giving it a star!
+   ```bash
+   streamlit run main.py
+   ```
+
+## Important notes
+
+- The class labels and model output order must match the training notebook.
+- The repository does not currently document measured accuracy, precision, recall, or a confusion matrix. No performance figures are claimed here.
+- Predictions are model outputs for educational demonstration and should not be treated as a substitute for expert agricultural diagnosis.
+
+## Author
+
+**Amruta Gole** · [GitHub](https://github.com/amugole)
